@@ -8,10 +8,10 @@ import Link from 'next/link'
 export default function VisionMissionSection() {
   return (
     <section 
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24 "
       aria-labelledby="vision-mission-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         
         {/* Two-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">

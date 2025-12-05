@@ -14,13 +14,13 @@ const faqs: FaqItem[] = [
     id: 1,
     question: 'What is Oxygen Gym Matara?',
     answer:
-      'Oxygen Gym Matara is a fitness center located at 1811 Akurassa Road, Hiththatiya, Matara. It offers modern gym equipment, group-workouts, and certified coaching to help you achieve your fitness goals. :contentReference[oaicite:1]{index=1}',
+      'Oxygen Gym Matara is a fitness center located at 1811 Akurassa Road, Hiththatiya, Matara. It offers modern gym equipment, group-workouts, and certified coaching to help you achieve your fitness goals.',
   },
   {
     id: 2,
     question: 'How do I become a member?',
     answer:
-      'You can become a member by visiting the Matara branch directly or contacting via phone (712 126 969). Sign up, choose your membership plan, and you’ll get full access to the gym facilities. :contentReference[oaicite:2]{index=2}',
+      'You can become a member by visiting the Matara branch directly or contacting via phone (712 126 969). Sign up, choose your membership plan, and you’ll get full access to the gym facilities.',
   },
   {
     id: 3,
@@ -44,13 +44,13 @@ const faqs: FaqItem[] = [
     id: 6,
     question: 'What facilities are available at Oxygen Gym Matara?',
     answer:
-      'Oxygen Gym Matara includes free weights, strength-training machines, cardio equipment, and space for group classes — providing a full gym experience for strength, conditioning, and fitness. :contentReference[oaicite:3]{index=3}',
+      'Oxygen Gym Matara includes free weights, strength-training machines, cardio equipment, and space for group classes — providing a full gym experience for strength, conditioning, and fitness.',
   },
   {
     id: 7,
     question: 'What are the gym’s operating hours / contact info?',
     answer:
-      'You can reach the Matara branch on phone: 712 126 969. Address: 1811 Akurassa Road, Hiththatiya, Matara. Please contact directly to confirm the latest operating hours. :contentReference[oaicite:4]{index=4}',
+      'You can reach the Matara branch on phone: 712 126 969. Address: 1811 Akurassa Road, Hiththatiya, Matara. Please contact directly to confirm the latest operating hours.',
   },
   {
     id: 8,

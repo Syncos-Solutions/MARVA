@@ -14,7 +14,7 @@ const navLinks: NavLink[] = [
   { label: 'HOME', href: '/', active: true },
   { label: 'ABOUT', href: '/about' },
   { label: 'GALLERY', href: '/gallery' },
-  // { label: 'TRAINERS', href: '/trainers' },
+  { label: 'PACKAGES', href: '/packages' },
   { label: 'BLOG', href: '/blogs' },
   { label: 'CONTACT', href: '/contact' },
 ]
@@ -37,11 +37,13 @@ export default function Header() {
               {/* Logo Mark - Orange Angular "K" */}
               <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-orange rounded-md flex items-center justify-center transition-transform group-hover:scale-105 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-400 to-orange-600" />
-                <span className="relative text-white font-bold text-xl sm:text-2xl italic">O</span>
+                <span className="relative text-white font-bold text-xl sm:text-2xl italic">
+                  O₂
+                </span>
               </div>
               {/* Brand Text */}
               <span className="text-white font-semibold text-lg sm:text-xl lg:text-2xl tracking-wide">
-                OXYGEN
+                OXYGEN GYM
               </span>
             </Link>
 
