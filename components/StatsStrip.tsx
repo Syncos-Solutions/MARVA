@@ -72,6 +72,7 @@ function useCountAnimation(
 // Individual stat card with counter
 function StatCard({ stat }: { stat: Stat }) {
   const [isInView, setIsInView] = useState(false)
+  const [hasAnimated, setHasAnimated] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   // Parse the numeric value and suffix from the stat value
@@ -89,13 +90,17 @@ function StatCard({ stat }: { stat: Stat }) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !hasAnimated) {
           setIsInView(true)
+          setHasAnimated(true)
+          // Unobserve after triggering to prevent re-animation
+          if (ref.current) {
+            observer.unobserve(ref.current)
+          }
         }
       },
       {
         threshold: 0.3, // Trigger when 30% of the component is visible
-        triggerOnce: true, // Only trigger once
       }
     )
 
@@ -108,7 +113,7 @@ function StatCard({ stat }: { stat: Stat }) {
         observer.unobserve(ref.current)
       }
     }
-  }, [])
+  }, [hasAnimated])
 
   return (
     <div
