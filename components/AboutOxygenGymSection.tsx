@@ -47,16 +47,13 @@ export default function AboutOxygenGymSection() {
           {/* Supporting Paragraphs */}
           <div className="mx-auto max-w-2xl space-y-4 font-dm-sans">
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-              Located in the heart of Matara, Sri Lanka, Oxygen Gym is the premier fitness 
+              Located in the heart of Matara, Sri Lanka, Oxygen Gym Matara, the new branch of Polo Gym, brings a modern and upgraded fitness experience to Matara. Oxygen Gym is the premier fitness 
               destination for individuals seeking transformation, strength, and a supportive 
               community. We combine world-class equipment with expert coaching to help you 
               achieve your health and fitness goals.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-              From state-of-the-art cardio machines and Olympic-grade strength equipment to 
-              personalized training programs and energizing group classes, we provide everything 
-              you need to succeed. Whether you're a beginner or an experienced athlete, our 
-              certified trainers are here to guide you every step of the way.
+              Polo Gym Matara is one of the most trusted fitness centers in the city, well-known for its friendly environment and commitment to helping people stay healthy and strong. Over the years, Polo Gym has built a solid reputation by offering reliable training support, quality equipment, and a community-focused space where members of all ages can work toward their fitness goals.
             </p>
           </div>
 

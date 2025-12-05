@@ -81,8 +81,8 @@ export default function ContactCtaSection() {
                   OUR LOCATION
                 </p>
                 <address className="not-italic text-sm sm:text-base text-white/90 leading-relaxed">
-                  <span className="block">Godagama, Matara</span>
-                  <span className="block">Sri Lanka</span>
+                  <span className="block">181/1 akurassa road, hiththatiya</span>
+                  <span className="block">Matara, Sri Lanka</span>
                 </address>
               </div>
             </div>

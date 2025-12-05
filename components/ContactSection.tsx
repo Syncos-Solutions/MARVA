@@ -1,7 +1,16 @@
-// components/ContactSection.tsx
 'use client'
 
 import React, { FormEvent, useState } from 'react'
+
+// Location data interface
+interface LocationInfo {
+  id: number
+  name: string
+  addressLines: string[]
+  phone: string
+  email: string
+  mapEmbedUrl: string
+}
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -15,9 +24,7 @@ export default function ContactSection() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     console.log('Form submitted:', formData)
-    // Add your form submission logic here (e.g., API call)
     alert('Thank you for contacting us! We will get back to you soon.')
-    // Reset form
     setFormData({
       name: '',
       email: '',
@@ -37,9 +44,37 @@ export default function ContactSection() {
     }))
   }
 
+  // Locations data for maps
+  const locations: LocationInfo[] = [
+    {
+      id: 1,
+      name: 'Oxygen Gym Matara',
+      addressLines: [
+        '181/1 Akuressa Road, Hiththatiya',
+        'Matara, Southern Province, Sri Lanka'
+      ],
+      phone: '+94 76 969 3351',
+      email: 'Info@oxygengymmatara.com',
+      mapEmbedUrl: 'https://www.google.com/maps?q=Oxygen+Gym+Matara&hl=en&output=embed'
+    },
+    {
+      id: 2,
+      name: 'Polo Fitness Center Matara',
+      addressLines: [
+        'WGXV+VC9, Railway Station Road',
+        'Matara 81000, Southern Province, Sri Lanka'
+      ],
+      phone: '+94 71 212 6969',
+      email: 'info@pologym.com',
+      mapEmbedUrl: 'https://www.google.com/maps?q=Polo+Fitness+Center+Matara&hl=en&output=embed'
+    }
+  ]
+
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        {/* EXISTING CONTACT GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           
           {/* LEFT COLUMN - Text & Contact Info */}
@@ -62,7 +97,7 @@ export default function ContactSection() {
             {/* Intro Paragraph */}
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
               Have questions about memberships, classes, or facilities? Our team is ready 
-              to assist you! Get in touch and start your fitness journey with Waras today.
+              to assist you! Get in touch and start your fitness journey with us today.
             </p>
 
             {/* Main Office Info */}
@@ -70,9 +105,27 @@ export default function ContactSection() {
               <h3 className="text-lg font-semibold text-gray-900">Main Office</h3>
               
               <div className="space-y-1">
+                <p className="font-semibold text-gray-900">Polo Gym Matara</p>
+                <p className="text-sm sm:text-base text-gray-600">
+                  WGXV+VC9, Railway Station Rd, Matara
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <p className="text-sm sm:text-base text-gray-600">
+                  <span className="font-semibold text-gray-900">Phone:</span>
+                  <span className="ml-1">+94 71 212 6969</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              <h3 className="text-lg font-semibold text-gray-900">New Branch</h3>
+              
+              <div className="space-y-1">
                 <p className="font-semibold text-gray-900">Oxygen Gym Matara</p>
                 <p className="text-sm sm:text-base text-gray-600">
-                  Godagama, Matara, Sri Lanka.
+                  181/1 Akuressa Road, Hiththatiya, Matara, Sri Lanka
                 </p>
               </div>
 
@@ -84,10 +137,10 @@ export default function ContactSection() {
                 <p className="text-sm sm:text-base text-gray-600">
                   <span className="font-semibold text-gray-900">Email:</span>
                   <a 
-                    href="mailto:contact@warasfit.com" 
+                    href="mailto:Info@oxygengymmatara.com" 
                     className="ml-1 text-gray-600 hover:text-black hover:underline transition-colors"
                   >
-                    contact@oxygengym.com
+                    Info@oxygengymmatara.com
                   </a>
                 </p>
               </div>
@@ -97,10 +150,10 @@ export default function ContactSection() {
             <div className="mt-8 space-y-2">
               <h3 className="text-lg font-semibold text-gray-900">Customer Service Hours</h3>
               <p className="text-sm sm:text-base text-gray-600">
-                Monday – Friday: 9:00 AM – 6:00 PM
+                Monday – Friday: 5:30 AM – 10:00 PM
               </p>
               <p className="text-sm sm:text-base text-gray-600">
-                Saturday – Sunday: 10:00 AM – 4:00 PM
+                Saturday – Sunday: 06:00 AM – 6:00 PM
               </p>
             </div>
           </div>
@@ -170,7 +223,7 @@ export default function ContactSection() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+1 555 123 4567"
+                  placeholder="+94 71 212 6969"
                   required
                   className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow"
                 />
@@ -235,7 +288,63 @@ export default function ContactSection() {
             </form>
           </div>
         </div>
+
+        {/* IMPROVED LOCATIONS MAP SECTION */}
+        <div className="mt-20 sm:mt-24 lg:mt-28">
+          
+          {/* Section Header */}
+          <div className="mb-10 sm:mb-12 lg:mb-14">
+            <div className="mb-4">
+              <span className="inline-flex items-center rounded-full bg-[#D7FF00] px-4 py-1.5 text-xs sm:text-sm font-medium text-gray-900 uppercase tracking-wide shadow-sm">
+                Our Locations
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+              Visit Us Today
+            </h2>
+            <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
+              Oxygen Gym Matara is the newest branch of Polo Gym Matara. Visit either location 
+              to experience world-class fitness facilities, expert trainers, and a supportive community.
+            </p>
+          </div>
+
+          {/* Location Cards Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+            {locations.map((location, index) => (
+              <div 
+                key={location.id} 
+                className="group relative flex flex-col rounded-sm border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-gray-300 hover:shadow-xl overflow-hidden"
+              >
+                {/* New Branch Badge (only for first location) */}
+                {index === 0 && (
+                  <div className="absolute top-4 left-4 z-10">
+                    <span className="inline-flex items-center rounded-sm bg-[#FF6A2A] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
+                      🆕 New Branch
+                    </span>
+                  </div>
+                )}
+
+                {/* Map Container */}
+                <div className="relative h-72 sm:h-80 lg:h-96 w-full overflow-hidden bg-gray-100">
+                  <iframe
+                    src={location.mapEmbedUrl}
+                    className="absolute inset-0 h-full w-full border-0 transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title={`Map of ${location.name}`}
+                    allowFullScreen
+                  />
+                </div>
+
+                
+              </div>
+            ))}
+          </div>
+
+          
+        </div>
+
       </div>
     </section>
-  )
+  );
 }

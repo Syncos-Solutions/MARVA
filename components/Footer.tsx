@@ -22,16 +22,16 @@ const footerSections: FooterSection[] = [
     title: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Trainers', href: '/trainers' },
-      { label: 'Programs', href: '/programs' },
+      { label: 'Packages', href: '/packages' },
+      { label: 'Gallery', href: '/gallery' },
       { label: 'Contact', href: '/contact' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'Blog', href: '/blog' },
-      { label: 'Careers', href: '/careers' },
+      { label: 'Blog', href: '/blogs' },
+      { label: 'Careers', href: '/#' },
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Terms of Service', href: '/terms' },
     ],
@@ -39,8 +39,8 @@ const footerSections: FooterSection[] = [
   {
     title: 'Connect',
     links: [
-      { label: 'Instagram', href: 'https://instagram.com' },
-      { label: 'Facebook', href: 'https://facebook.com' },
+      { label: 'Instagram', href: 'https://www.instagram.com/polo_gym/' },
+      { label: 'Facebook', href: 'https://www.facebook.com/p/Oxygen-Gym-Matara-61575037976141/' },
       { label: 'Twitter', href: 'https://twitter.com' },
       { label: 'YouTube', href: 'https://youtube.com' },
     ],
@@ -63,7 +63,7 @@ export default function Footer() {
                 <span className="text-white font-bold text-xl italic">O</span>
               </div>
               <span className="text-white font-semibold text-xl tracking-wide">
-                OXYGEN
+                OXYGEN GYM
               </span>
             </Link>
 
@@ -72,13 +72,13 @@ export default function Footer() {
             </p>
 
             <div className="space-y-2 text-sm text-gray-400">
-              <p>Godagama, Matara</p>
-              <p>Sri Lanka</p>
+              <p>181/1 akurassa road, hiththatiya</p>
+              <p>Matara, Sri Lanka</p>
               <a 
-                href="mailto:hello@waras.com" 
+                href="mailto:Info@oxygengymmatara.com" 
                 className="block hover:text-white transition-colors"
               >
-                Info@oxygengym.com
+                Info@oxygengymmatara.com
               </a>
             </div>
           </div>
@@ -108,13 +108,13 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} OXYGEN GYM. All rights reserved.
+            © {new Date().getFullYear()} OXYGEN GYM. All rights reserved.Design and Developed <Link href="https://syncossolutions.com">Syncos Solutions</Link>
           </p>
           
           {/* Social Icons */}
           <div className="flex items-center gap-4">
             <a 
-              href="https://instagram.com" 
+              href="https://www.instagram.com/polo_gym/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -125,7 +125,7 @@ export default function Footer() {
               </svg>
             </a>
             <a 
-              href="https://facebook.com" 
+              href="https://www.facebook.com/p/Oxygen-Gym-Matara-61575037976141/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -135,7 +135,7 @@ export default function Footer() {
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
-            <a 
+            {/* <a 
               href="https://twitter.com" 
               target="_blank" 
               rel="noopener noreferrer"
@@ -145,7 +145,7 @@ export default function Footer() {
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
               </svg>
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

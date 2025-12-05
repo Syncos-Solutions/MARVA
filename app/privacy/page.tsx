@@ -62,8 +62,8 @@ export default function PrivacyPolicyPage() {
             from unauthorized access. You have the right to access, update, delete, or request portability of 
             your personal data, object to certain processing activities, and opt out of marketing communications 
             at any time by contacting us at{' '}
-            <a href="mailto:info@oxygengym.com" className="text-[#FF6A2A] hover:underline font-medium">
-              info@oxygengym.com
+            <a href="mailto:info@oxygengymmatara.com" className="text-[#FF6A2A] hover:underline font-medium">
+              info@oxygengymmatara.com
             </a>{' '}
             or calling +94 41 222 3456. We retain your personal information for as long as you maintain an 
             active membership plus an additional period as required by Sri Lankan law for accounting and legal 
@@ -80,16 +80,16 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Contact Us</h2>
           <div className="space-y-1 text-sm text-gray-600">
             <p className="font-semibold text-gray-900">Oxygen Gym Matara</p>
-            <p>No. 123, Anagarika Dharmapala Mawatha</p>
+            <p>181/1 akurassa road, hiththatiya</p>
             <p>Matara, Sri Lanka</p>
             <p className="pt-2">
               <strong>Email:</strong>{' '}
-              <a href="mailto:info@oxygengym.com" className="text-[#FF6A2A] hover:underline">
-                info@oxygengym.com
+              <a href="mailto:info@oxygengymmatara.com" className="text-[#FF6A2A] hover:underline">
+                info@oxygengymmatara.com
               </a>
             </p>
             <p>
-              <strong>Phone:</strong> +94 41 222 3456
+              <strong>Phone:</strong> +94 71 212 6969
             </p>
           </div>
         </div>

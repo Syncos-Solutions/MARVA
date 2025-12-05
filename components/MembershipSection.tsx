@@ -47,7 +47,7 @@ export default function MembershipSection() {
               {/* CTA Button */}
               <div className="pt-2">
                 <Link
-                  href="/memberships"
+                  href="/packages"
                   className="inline-flex items-center gap-3 px-8 py-4 bg-brand-orange text-white font-semibold text-sm sm:text-base tracking-wide uppercase rounded-sm shadow-lg transition-all duration-200 hover:bg-orange-600 hover:scale-105 hover:shadow-xl group"
                 >
                   ALL MEMBERSHIP PACKAGES

@@ -12,12 +12,11 @@ export default function page() {
       <>
       <Header />
       <div className="mt-[150px]">
-      
-      
+          
       <GymGallerySection />
       </div>
       <ContactCtaSection />
-             <Footer/>
+      <Footer/>
       </>
     </div>
   )

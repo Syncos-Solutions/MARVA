@@ -68,10 +68,10 @@ export default function PersonalTrainingSection() {
               
               <div>
                 <Link
-                  href="/personal-training"
+                  href="/trainer"
                   className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 bg-[#FF6A2A] text-white text-sm sm:text-base font-semibold uppercase tracking-wide rounded-sm shadow-lg transition-all duration-200 hover:bg-orange-600 hover:scale-[1.02] hover:shadow-xl group"
                 >
-                  ABOUT PERSONAL TRAINER
+                  ABOUT TRAINER
                   <svg 
                     className="w-5 h-5 transition-transform group-hover:translate-x-1" 
                     fill="none" 
