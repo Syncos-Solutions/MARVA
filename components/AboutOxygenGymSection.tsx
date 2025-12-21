@@ -12,15 +12,15 @@ interface GymImage {
 // Note: Add 'images.unsplash.com' to next.config.js remotePatterns
 const gymImages: GymImage[] = [
   {
-    src: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/12.jpg',
     alt: 'Modern strength training area with free weights at Oxygen Gym Matara',
   },
   {
-    src: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1375&auto=format&fit=crop',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/13.jpg',
     alt: 'State-of-the-art cardio equipment and training facilities',
   },
   {
-    src: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/15.jpg',
     alt: 'Group fitness training session at Oxygen Gym',
   },
 ]
@@ -35,7 +35,7 @@ export default function AboutOxygenGymSection() {
           
           {/* Eyebrow Text */}
           <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-gray-500 font-medium mb-4">
-            OXYGEN GYM MATARA • EMPOWERING FITNESS SINCE 2018
+            OXYGEN GYM MATARA • EMPOWERING FITNESS SINCE 2024
           </p>
 
           {/* Main Heading */}
