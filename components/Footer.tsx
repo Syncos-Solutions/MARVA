@@ -60,7 +60,7 @@ export default function Footer() {
             {/* Logo */}
             <Link href="/" className="inline-flex items-center gap-2 mb-4 group">
               <div className="w-9 h-9 bg-gradient-to-br from-orange-400 to-orange-600 rounded-md flex items-center justify-center transition-transform group-hover:scale-105">
-                <span className="text-white font-bold text-xl italic">O</span>
+                <span className="text-white font-bold text-xl italic">O₂</span>
               </div>
               <span className="text-white font-semibold text-xl tracking-wide">
                 OXYGEN GYM

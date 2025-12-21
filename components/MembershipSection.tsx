@@ -88,21 +88,21 @@ export default function MembershipSection() {
                 {/* Card 3 - Tall training image */}
                 <MembershipCard
                   variant="image-simple"
-                  image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/15.jpg"
                   className="sm:row-span-2"
                 />
 
                 {/* Card 4 - App mockup with orange tint */}
                 <MembershipCard
                   variant="image-overlay"
-                  image="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?q=80&w=1374&auto=format&fit=crop"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/113.jpg"
                   overlayGradient="from-orange-500/40 to-orange-900/60"
                 />
 
                 {/* Card 5 - Trainer portrait */}
                 <MembershipCard
                   variant="image-simple"
-                  image="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/17.jpg"
                 />
 
                 {/* Card 6 - Additional card for scroll demo */}

@@ -52,7 +52,7 @@ export default function BlogHighlightsSection() {
               className="group bg-white rounded-sm overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
             >
               {/* Card Image */}
-              <Link href={`/blog/${post.slug}`} className="block">
+              <Link href={`/blogs/${post.slug}`} className="block">
                 <div className="relative h-56 sm:h-64 w-full overflow-hidden">
                   <Image
                     src={post.imageUrl}

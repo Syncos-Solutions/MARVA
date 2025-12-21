@@ -30,47 +30,49 @@ function useCountAnimation(
   isInView: boolean = false
 ) {
   const [count, setCount] = useState(0)
-  const countRef = useRef(0)
-  const startTimeRef = useRef<number | null>(null)
+  const rafRef = useRef<number>()
 
   useEffect(() => {
     if (!isInView) {
       setCount(0)
-      countRef.current = 0
-      startTimeRef.current = null
       return
     }
 
-    const animate = (currentTime: number) => {
-      if (!startTimeRef.current) {
-        startTimeRef.current = currentTime
-      }
+    let startTime: number | null = null
 
-      const elapsed = currentTime - startTimeRef.current
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime
+
+      const elapsed = currentTime - startTime
       const progress = Math.min(elapsed / duration, 1)
 
       // Easing function (ease-out)
       const easeOut = 1 - Math.pow(1 - progress, 3)
       const currentCount = Math.floor(easeOut * endValue)
 
-      countRef.current = currentCount
       setCount(currentCount)
 
       if (progress < 1) {
-        requestAnimationFrame(animate)
+        rafRef.current = requestAnimationFrame(animate)
       } else {
         setCount(endValue)
       }
     }
 
-    requestAnimationFrame(animate)
+    rafRef.current = requestAnimationFrame(animate)
+
+    return () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current)
+      }
+    }
   }, [endValue, duration, isInView])
 
   return count
 }
 
 // Individual stat card with counter
-function StatCard({ stat }: { stat: Stat }) {
+function StatCard({ stat, index }: { stat: Stat; index: number }) {
   const [isInView, setIsInView] = useState(false)
   const [hasAnimated, setHasAnimated] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -84,7 +86,7 @@ function StatCard({ stat }: { stat: Stat }) {
   }
 
   const { number, suffix } = parseValue(stat.value)
-  const animatedCount = useCountAnimation(number, 2000, isInView)
+  const animatedCount = useCountAnimation(number, 2000, isInView && hasAnimated)
 
   // Intersection Observer to detect when component is in view
   useEffect(() => {
@@ -93,41 +95,48 @@ function StatCard({ stat }: { stat: Stat }) {
         if (entry.isIntersecting && !hasAnimated) {
           setIsInView(true)
           setHasAnimated(true)
-          // Unobserve after triggering to prevent re-animation
-          if (ref.current) {
-            observer.unobserve(ref.current)
-          }
         }
       },
       {
-        threshold: 0.3, // Trigger when 30% of the component is visible
+        threshold: 0.2,
+        rootMargin: '0px 0px -10% 0px',
       }
     )
 
-    if (ref.current) {
-      observer.observe(ref.current)
+    const currentRef = ref.current
+    if (currentRef) {
+      observer.observe(currentRef)
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current)
+      if (currentRef) {
+        observer.unobserve(currentRef)
       }
     }
   }, [hasAnimated])
 
   return (
-    <div
-      ref={ref}
-      className="pt-8 first:pt-0 md:pt-0 md:px-8 lg:px-12 first:md:pl-0 last:md:pr-0"
-    >
-      <div className="space-y-2 md:space-y-3">
-        <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
-          {animatedCount}
-          {suffix}
+    <div ref={ref} className="relative">
+      {/* Mobile divider (horizontal) */}
+      {index !== 0 && (
+        <div className="md:hidden h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-8" />
+      )}
+
+      {/* Desktop divider (vertical) */}
+      {index !== 0 && (
+        <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 h-16 lg:h-20 w-px bg-gray-200" />
+      )}
+
+      <div className="text-center md:text-left md:px-6 lg:px-10">
+        <div className="space-y-2.5 md:space-y-3">
+          <div className="text-4xl sm:text-5xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 tracking-tight tabular-nums">
+            {animatedCount}
+            {suffix}
+          </div>
+          <p className="text-sm sm:text-base md:text-sm lg:text-base text-gray-600 leading-relaxed mx-auto md:mx-0 max-w-sm md:max-w-none">
+            {stat.description}
+          </p>
         </div>
-        <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-          {stat.description}
-        </p>
       </div>
     </div>
   )
@@ -135,11 +144,11 @@ function StatCard({ stat }: { stat: Stat }) {
 
 export default function StatsStrip() {
   return (
-    <section className="w-full bg-white py-12 md:py-16 lg:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+    <section className="w-full bg-white py-12 sm:py-16 md:py-18 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
           {stats.map((stat, index) => (
-            <StatCard key={index} stat={stat} />
+            <StatCard key={index} stat={stat} index={index} />
           ))}
         </div>
       </div>
