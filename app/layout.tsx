@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 // Enhanced SEO Metadata
 export const metadata: Metadata = {
-  metadataBase: new URL('https://oxygengym.com'), // Replace with your actual domain
+  metadataBase: new URL('https://oxygengymmatara.com'), // Replace with your actual domain
   
   title: {
     default: "OXYGEN - More Than A Gym, It's A Lifestyle | Premium Fitness Center",
@@ -33,6 +33,12 @@ export const metadata: Metadata = {
   description: "Join OXYGEN, Sri Lanka's premier fitness center. A community that pushes limits and celebrates every victory — big or small. State-of-the-art equipment, expert trainers, and personalized fitness programs.",
   
   keywords: [
+    "gym near me",
+    "gym matara",
+    "matara gyms",
+    "best gym matara",
+    "group classes",
+    "oxygen gym matara",
     "gym Sri Lanka",
     "fitness center",
     "OXYGEN gym",
@@ -64,13 +70,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://oxygengym.com",
+    url: "https://oxygengymmatara.com",
     siteName: "OXYGEN Gym",
     title: "OXYGEN - More Than A Gym, It's A Lifestyle",
     description: "Join a community that pushes limits and celebrates every victory — big or small. State-of-the-art fitness center with expert trainers.",
     images: [
       {
-        url: "/og-image.jpg", // Create this image (1200x630px)
+        url: "/logo.jpg", // Create this image (1200x630px)
         width: 1200,
         height: 630,
         alt: "OXYGEN Gym - Premium Fitness Center",
@@ -91,9 +97,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/logo.jpg', type: 'image/svg+xml' },
+      { url: '/logo.jpg', sizes: '16x16', type: 'image/png' },
+      { url: '/logo.jpg', sizes: '32x32', type: 'image/png' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
@@ -127,8 +133,8 @@ export const metadata: Metadata = {
   
   // Additional metadata
   other: {
-    'contact:phone_number': '+94777288286',
-    'contact:email': 'info@oxygengym.com', // Replace with your email
+    'contact:phone_number': '+9471 212 6969',
+    'contact:email': 'info@oxygengymmatara.com', // Replace with your email
   }
 }
 
@@ -141,22 +147,22 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HealthAndBeautyBusiness',
-    '@id': 'https://oxygengym.lk',
+    '@id': 'https://oxygengymmatara.com',
     name: 'OXYGEN Gym',
     alternateName: 'OXYGEN Fitness Center',
     description: "More Than A Gym, It's A Lifestyle. Join a community that pushes limits and celebrates every victory.",
-    url: 'https://oxygengym.com',
-    logo: 'https://oxygengym.com/logo.png',
-    image: 'https://oxygengym.com/og-image.jpg',
-    telephone: '+94777288286',
-    email: 'info@oxygengym.com', // Replace with your email
+    url: 'https://oxygengymmatara.com',
+    logo: 'https://oxygengymmatara.com/logo.jpg',
+    image: 'https://oxygengymmatara.com/logo.jpg',
+    telephone: '+9471 212 6969',
+    email: 'info@oxygengymmatara.com', // Replace with your email
     priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Your Street Address', // Add your address
-      addressLocality: 'Colombo', // Your city
-      addressRegion: 'Western Province', // Your region
-      postalCode: '00000', // Your postal code
+      addressLocality: 'matara', // Your city
+      addressRegion: 'Southern Province', // Your region
+      postalCode: '81000', // Your postal code
       addressCountry: 'LK'
     },
     geo: {
@@ -167,27 +173,27 @@ export default function RootLayout({
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '05:00',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday','Saturday'],
+        opens: '05:30',
         closes: '22:00'
       },
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday', 'Sunday'],
+        dayOfWeek: [ 'Sunday'],
         opens: '06:00',
-        closes: '20:00'
+        closes: '18:00'
       }
     ],
     sameAs: [
-      'https://www.facebook.com/oxygengym', // Add your social media links
-      'https://www.instagram.com/oxygengym',
+      'https://www.facebook.com/p/Oxygen-Gym-Matara-61575037976141/', // Add your social media links
+      'https://www.instagram.com/polo_gym/',
       'https://twitter.com/oxygengym',
       'https://www.youtube.com/@oxygengym',
       'https://www.tiktok.com/@oxygengym'
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+94777288286',
+      telephone: '+9471 212 6969',
       contactType: 'Customer Service',
       availableLanguage: ['en', 'si'],
       areaServed: 'LK'

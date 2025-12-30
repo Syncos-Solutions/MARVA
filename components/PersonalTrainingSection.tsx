@@ -15,13 +15,13 @@ const trainingCards: TrainingCard[] = [
   {
     title: 'Shape Your Dream Body',
     description: 'Sculpt, tone, and define with tailored training plans.',
-    imageSrc: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop',
+    imageSrc: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/shape.avif',
     imageAlt: 'Personal trainer working with client on strength training',
   },
   {
     title: 'Recover & Move Pain‑Free',
     description: 'Regain strength and mobility — safely and effectively.',
-    imageSrc: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop',
+    imageSrc: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/recover.jpg',
     imageAlt: 'Client training on cardio equipment',
   },
   {
@@ -33,7 +33,7 @@ const trainingCards: TrainingCard[] = [
   {
     title: 'Lose Fat — Sustainably',
     description: 'Burn calories, drop fat, and boost energy — the right way.',
-    imageSrc: 'https://images.pexels.com/photos/416809/pexels-photo-416809.jpeg?auto=compress&cs=tinysrgb&w=1260',
+    imageSrc: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/fatlose.jpg',
     imageAlt: 'Woman training with battle ropes',
   },
 ]

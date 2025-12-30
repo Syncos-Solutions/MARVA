@@ -73,7 +73,7 @@ export default function BlogHighlightsSection() {
                 </div>
 
                 {/* Title */}
-                <Link href={`/blog/${post.slug}`}>
+                <Link href={`/blogs/${post.slug}`}>
                   <h3 className="mt-3 text-lg sm:text-xl font-semibold text-gray-900 leading-snug transition-colors group-hover:text-gray-700">
                     {post.title}
                   </h3>

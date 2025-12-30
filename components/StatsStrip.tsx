@@ -19,7 +19,7 @@ const stats: Stat[] = [
   },
   {
     value: '150+',
-    description: 'Exercices — HIIT, Strength, Yoga, Mobility, and more.',
+    description: 'Exercices — HIIT, Strength, Mobility, and more.',
   },
 ]
 

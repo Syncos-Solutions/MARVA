@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/admin/', '/private/'],
       },
     ],
-    sitemap: 'https://oxygengym.com/sitemap.xml',
+    sitemap: 'https://oxygengymmatara.com/sitemap.xml',
   }
 }

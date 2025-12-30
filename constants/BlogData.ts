@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = [
     authorRole: 'Certified Personal Trainer',
     readTime: '5 min read',
     excerpt: 'Prevent injuries and improve performance with proper stretching.',
-    imageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop',
+    imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog1.avif',
     imageAlt: 'Barbell and weights at the gym',
     content: {
       intro: "Stretching is often overlooked in fitness routines, yet it's one of the most crucial components of a well-rounded training program. Whether you're a seasoned athlete or just beginning your fitness journey, incorporating proper stretching can dramatically improve your performance and reduce injury risk.",
@@ -72,7 +72,7 @@ export const blogPosts: BlogPost[] = [
     authorRole: 'Sports Nutritionist',
     readTime: '6 min read',
     excerpt: 'Optimize recovery and performance with proper nutrition.',
-    imageUrl: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1453&auto=format&fit=crop',
+    imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog2.avif',
     imageAlt: 'Healthy meal preparation',
     content: {
       intro: "The food you eat before and after exercise can significantly impact your performance, recovery, and results. Understanding the right nutrition timing and choices can help you maximize your workouts and achieve your fitness goals faster.",
@@ -102,47 +102,47 @@ export const blogPosts: BlogPost[] = [
       conclusion: "Proper nutrition timing is a powerful tool for maximizing your fitness results. By fueling your body correctly before and after workouts, you'll enhance performance, speed recovery, and make consistent progress toward your goals. Our nutrition experts at Oxygen Gym Matara can create a personalized meal plan that aligns with your training schedule and objectives.",
     },
   },
-  {
-    id: 3,
-    slug: 'david-transformation',
-    title: "From Zero to Hero: David's Body Transformation at Waras",
-    category: 'MEMBER STORIES',
-    date: 'January 05, 2025',
-    author: 'Dhammika Jayawardene',
-    authorRole: 'Head Trainer',
-    readTime: '4 min read',
-    excerpt: "See how discipline changed David's life.",
-    imageUrl: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1470&auto=format&fit=crop',
-    imageAlt: 'Outdoor group fitness class',
-    content: {
-      intro: "When David walked through the doors of Oxygen Gym Matara six months ago, he was frustrated, out of shape, and skeptical that he could change. Today, he's 25 pounds lighter, stronger than ever, and inspiring others with his incredible transformation story.",
-      sections: [
-        {
-          heading: 'The Starting Point',
-          paragraphs: [
-            'David, a 35-year-old software engineer, had let years of desk work and poor eating habits take their toll. "I was tired all the time, my clothes didn\'t fit, and I felt like I\'d lost myself," he recalls. After a health scare prompted by high blood pressure, David knew something had to change.',
-            'His initial consultation with our trainers revealed low muscle mass, poor cardiovascular endurance, and flexibility issues. But more importantly, it revealed a determined individual ready to commit to transformation.',
-          ],
-        },
-        {
-          heading: 'The Journey',
-          paragraphs: [
-            'David started with three training sessions per week, focusing on compound movements to build foundational strength. His trainer designed a progressive program that gradually increased intensity while teaching proper form and breathing techniques.',
-            'Beyond the gym, David worked with our nutrition coach to overhaul his eating habits. He learned portion control, meal prep strategies, and how to make healthier choices without feeling deprived. "The nutrition piece was harder than the workouts at first, but it made all the difference," David shares.',
-            'By month three, David added two group fitness classes to his routine. The community aspect became a game-changer. "Seeing others push themselves motivated me to dig deeper. We became accountability partners for each other."',
-          ],
-        },
-        {
-          heading: 'The Results',
-          paragraphs: [
-            'Six months later, David has lost 25 pounds of fat while gaining 8 pounds of muscle. His blood pressure is back in the healthy range, and he\'s sleeping better than he has in years. But the numbers only tell part of the story.',
-            '"The biggest change is how I feel," David explains. "I have energy to play with my kids, confidence I\'d lost, and a sense of accomplishment that spills into every area of my life. I\'m not just physically stronger—I\'m mentally tougher too."',
-          ],
-        },
-      ],
-      conclusion: "David's story proves that transformation is possible at any age or fitness level. It takes commitment, consistency, and the right support system, but the results are life-changing. If you're ready to write your own success story, our team at Oxygen Gym Matara is here to guide you every step of the way. Your transformation starts with a single decision—to show up and begin.",
-    },
-  },
+  // {
+  //   id: 3,
+  //   slug: 'david-transformation',
+  //   title: "From Zero to Hero: David's Body Transformation at Waras",
+  //   category: 'MEMBER STORIES',
+  //   date: 'January 05, 2025',
+  //   author: 'Dhammika Jayawardene',
+  //   authorRole: 'Head Trainer',
+  //   readTime: '4 min read',
+  //   excerpt: "See how discipline changed David's life.",
+  //   imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar1.jpg',
+  //   imageAlt: 'Outdoor group fitness class',
+  //   content: {
+  //     intro: "When David walked through the doors of Oxygen Gym Matara six months ago, he was frustrated, out of shape, and skeptical that he could change. Today, he's 25 pounds lighter, stronger than ever, and inspiring others with his incredible transformation story.",
+  //     sections: [
+  //       {
+  //         heading: 'The Starting Point',
+  //         paragraphs: [
+  //           'David, a 35-year-old software engineer, had let years of desk work and poor eating habits take their toll. "I was tired all the time, my clothes didn\'t fit, and I felt like I\'d lost myself," he recalls. After a health scare prompted by high blood pressure, David knew something had to change.',
+  //           'His initial consultation with our trainers revealed low muscle mass, poor cardiovascular endurance, and flexibility issues. But more importantly, it revealed a determined individual ready to commit to transformation.',
+  //         ],
+  //       },
+  //       {
+  //         heading: 'The Journey',
+  //         paragraphs: [
+  //           'David started with three training sessions per week, focusing on compound movements to build foundational strength. His trainer designed a progressive program that gradually increased intensity while teaching proper form and breathing techniques.',
+  //           'Beyond the gym, David worked with our nutrition coach to overhaul his eating habits. He learned portion control, meal prep strategies, and how to make healthier choices without feeling deprived. "The nutrition piece was harder than the workouts at first, but it made all the difference," David shares.',
+  //           'By month three, David added two group fitness classes to his routine. The community aspect became a game-changer. "Seeing others push themselves motivated me to dig deeper. We became accountability partners for each other."',
+  //         ],
+  //       },
+  //       {
+  //         heading: 'The Results',
+  //         paragraphs: [
+  //           'Six months later, David has lost 25 pounds of fat while gaining 8 pounds of muscle. His blood pressure is back in the healthy range, and he\'s sleeping better than he has in years. But the numbers only tell part of the story.',
+  //           '"The biggest change is how I feel," David explains. "I have energy to play with my kids, confidence I\'d lost, and a sense of accomplishment that spills into every area of my life. I\'m not just physically stronger—I\'m mentally tougher too."',
+  //         ],
+  //       },
+  //     ],
+  //     conclusion: "David's story proves that transformation is possible at any age or fitness level. It takes commitment, consistency, and the right support system, but the results are life-changing. If you're ready to write your own success story, our team at Oxygen Gym Matara is here to guide you every step of the way. Your transformation starts with a single decision—to show up and begin.",
+  //   },
+  // },
   {
   id: 4,
   slug: 'strength-training-beginners',
@@ -153,7 +153,7 @@ export const blogPosts: BlogPost[] = [
   authorRole: 'Certified Personal Trainer',
   readTime: '5 min read',
   excerpt: 'Start your strength journey with confidence using this beginner-friendly guide.',
-  imageUrl: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=1470&auto=format&fit=crop',
+  imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog4.avif',
   imageAlt: 'Beginner weight training at gym',
   content: {
     intro: "Starting strength training can feel intimidating, but it doesn’t have to be. With the right approach, beginners can build strength safely and efficiently while avoiding injuries.",
@@ -193,7 +193,7 @@ export const blogPosts: BlogPost[] = [
   authorRole: 'Head Trainer',
   readTime: '4 min read',
   excerpt: 'Avoid these common mistakes to speed up fat loss safely.',
-  imageUrl: 'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=1470&auto=format&fit=crop',
+  imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/fatlose.jpg',
   imageAlt: 'Person doing cardio exercise',
   content: {
     intro: "Fat loss is simple in theory but challenging in practice. Many people sabotage their progress without realizing it. Here are the top mistakes to avoid.",
@@ -233,7 +233,7 @@ export const blogPosts: BlogPost[] = [
   authorRole: 'Fitness Instructor',
   readTime: '4 min read',
   excerpt: 'A simple guide to being respectful and confident at the gym.',
-  imageUrl: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1470&auto=format&fit=crop',
+  imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog6.avif',
   imageAlt: 'Gym environment and people working out',
   content: {
     intro: "New to the gym? Or just want to make sure you're doing things right? Gym etiquette helps everyone train safely and confidently.",
@@ -273,7 +273,7 @@ export const blogPosts: BlogPost[] = [
   authorRole: 'Certified Personal Trainer',
   readTime: '5 min read',
   excerpt: 'Discover how personal training accelerates progress.',
-  imageUrl: 'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1470&auto=format&fit=crop',
+  imageUrl: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog7.avif',
   imageAlt: 'Personal trainer guiding client',
   content: {
     intro: "Whether you're a beginner or an advanced athlete, personal training can dramatically improve your results. Here’s why it’s a smart investment.",

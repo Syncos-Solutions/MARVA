@@ -93,7 +93,7 @@ export default function BlogPostLayout({ post, recentPosts }: BlogPostLayoutProp
             </div>
 
             {/* Share Section */}
-            <div className="mt-12 pt-8 border-t border-gray-200">
+            {/* <div className="mt-12 pt-8 border-t border-gray-200">
               <p className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wide">
                 Share This Article
               </p>
@@ -114,7 +114,7 @@ export default function BlogPostLayout({ post, recentPosts }: BlogPostLayoutProp
                   </svg>
                 </button>
               </div>
-            </div>
+            </div> */}
 
             {/* Back to Blog Link */}
             <div className="mt-12">

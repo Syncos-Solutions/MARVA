@@ -3,77 +3,57 @@
 import React from 'react';
 import Link from 'next/link';
 
+interface PackageOption {
+  duration: string;
+  price: number;
+}
 
-interface Plan {
+interface PackageGroup {
   id: number;
   name: string;
   description: string;
-  price: number;
-  billingPeriod: string;
-  features: string[];
-  popular?: boolean;
+  options: PackageOption[];
 }
 
-const plans: Plan[] = [
+const packageGroups: PackageGroup[] = [
   {
     id: 1,
-    name: 'Basic Plan',
-    description: 'Great starting point for beginners building healthy habits.',
-    price: 35,
-    billingPeriod: '/month',
-    features: [
-      'Gym access during peak hours',
-      '2 group classes per month',
-      'Locker access',
-      'Fitness assessment',
+    name: 'One Person Packages',
+    description: 'Individual membership options for your fitness journey.',
+    options: [
+      { duration: 'One Month', price: 6000 },
+      { duration: 'Three Month', price: 15000 },
+      { duration: 'Six Month', price: 26000 },
+      { duration: 'One Year', price: 48000 },
     ],
   },
   {
     id: 2,
-    name: 'Standard Plan',
-    description: 'Perfect for members who want steady progress with flexible access.',
-    price: 55,
-    billingPeriod: '/month',
-    popular: true,
-    features: [
-      'Full gym access during staffed hours',
-      '4 group classes per month',
-      'Flexible class scheduling',
-      'Locker & shower access',
-      'Monthly progress tracking',
+    name: 'Couple Packages',
+    description: 'Train together and save with our couple memberships.',
+    options: [
+      { duration: 'One Month', price: 10000 },
+      { duration: 'Three Month', price: 27000 },
+      { duration: 'Six Month', price: 48000 },
+      { duration: 'One Year', price: 80000 },
     ],
   },
+];
+
+const additionalOptions = [
   {
     id: 3,
-    name: 'Premium Plan',
-    description: 'Ideal for dedicated members seeking full access and extra perks.',
-    price: 130,
-    billingPeriod: '/month',
-    popular: true,
-    features: [
-      '24/7 gym access',
-      'Unlimited group classes',
-      'Complimentary guest pass (1 per month)',
-      'Priority booking for all classes',
-      'Personal training discount (20% off)',
-      'Nutrition consultation (quarterly)',
-    ],
+    name: 'Admission Fee',
+    description: 'One-time registration fee for new members.',
+    price: 1000,
+    note: 'One-time payment',
   },
   {
     id: 4,
-    name: 'Elite Plan',
-    description: 'Ultimate package for serious athletes with personalized support.',
-    price: 180,
-    billingPeriod: '/month',
-    features: [
-      '24/7 VIP gym access',
-      'Unlimited group & specialty classes',
-      '2 complimentary guest passes per month',
-      '4 personal training sessions per month',
-      'Customized meal plan & nutrition coaching',
-      'Body composition analysis (monthly)',
-      'Exclusive member events & workshops',
-    ],
+    name: 'Day Payment',
+    description: 'Pay per visit - perfect for occasional workouts.',
+    price: 1000,
+    note: 'Per day',
   },
 ];
 
@@ -87,86 +67,113 @@ export default function PackagesSection() {
             Choose Your Perfect Plan
           </h2>
           <p className="mt-3 text-base text-gray-600 sm:text-lg lg:text-xl">
-            Flexible membership options designed to fit your fitness goals and lifestyle.
+            Flexible membership packages designed to fit your fitness goals and lifestyle.
           </p>
         </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {plans.map((plan) => (
+        {/* Main Package Cards Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+          {packageGroups.map((group) => (
             <div
-              key={plan.id}
+              key={group.id}
               className="relative flex flex-col rounded-sm border border-gray-200 bg-white p-6 shadow-sm transition hover:border-gray-300 hover:shadow-md sm:p-7"
             >
-              {/* Popular Badge */}
-              {plan.popular && (
-                <div className="absolute -top-3 left-6">
-                  <span className="inline-flex rounded-sm bg-[#FF6A2A] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-sm">
-                    Popular
-                  </span>
-                </div>
-              )}
-
-              {/* Plan Name */}
+              {/* Package Group Name */}
               <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
-                {plan.name}
+                {group.name}
               </h3>
 
               {/* Description */}
               <p className="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
-                {plan.description}
+                {group.description}
               </p>
 
-              {/* Price */}
-              <div className="mt-6 border-b border-gray-100 pb-6">
-                <div className="flex items-baseline">
-                  <span className="text-4xl font-bold text-gray-900 sm:text-5xl">
-                    ${plan.price}
-                  </span>
-                  <span className="ml-2 text-base text-gray-500 sm:text-lg">
-                    {plan.billingPeriod}
-                  </span>
-                </div>
-              </div>
+              {/* Divider */}
+              <div className="mt-6 border-b border-gray-100"></div>
 
-              {/* Includes Label */}
+              {/* Options Label */}
               <div className="mt-6 text-xs font-bold uppercase tracking-[0.15em] text-gray-900">
-                What's Included:
+                Available Plans:
               </div>
 
-              {/* Features List */}
+              {/* Options List */}
               <ul className="mt-4 flex-1 space-y-3">
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    {/* Check Icon */}
-                    <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-lime-400 text-xs font-bold text-black">
-                      ✓
-                    </span>
-                    {/* Feature Text */}
-                    <span className="text-sm leading-relaxed text-gray-700">
-                      {feature}
+                {group.options.map((option, index) => (
+                  <li key={index} className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3">
+                      {/* Check Icon */}
+                      <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-lime-400 text-xs font-bold text-black">
+                        ✓
+                      </span>
+                      {/* Duration Text */}
+                      <span className="text-sm leading-relaxed text-gray-700 font-medium">
+                        {option.duration}
+                      </span>
+                    </div>
+                    {/* Price */}
+                    <span className="text-sm font-bold text-gray-900 whitespace-nowrap">
+                      {option.price.toLocaleString()}
                     </span>
                   </li>
                 ))}
               </ul>
 
               {/* CTA Button */}
-              <button  className="mt-8 w-full rounded-sm bg-[#FF6A2A] py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[#ff5910] hover:shadow-lg sm:text-base">
-                <Link href="/contact" >Contact Us → </Link>
-              </button>
+              <Link
+                href="/contact"
+                className="mt-8 w-full rounded-sm bg-[#FF6A2A] py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[#ff5910] hover:shadow-lg sm:text-base"
+              >
+                Contact Us →
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* Additional Options */}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+          {additionalOptions.map((option) => (
+            <div
+              key={option.id}
+              className="relative flex flex-col rounded-sm border border-gray-200 bg-white p-6 shadow-sm transition hover:border-gray-300 hover:shadow-md sm:p-7"
+            >
+              {/* Option Name */}
+              <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
+                {option.name}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
+                {option.description}
+              </p>
+
+              {/* Price */}
+              <div className="mt-6 border-b border-gray-100 pb-6">
+                <div className="flex items-baseline">
+                  <span className="text-4xl font-bold text-gray-900 sm:text-5xl">
+                    {option.price.toLocaleString()}
+                  </span>
+                  <span className="ml-2 text-base text-gray-500 sm:text-lg">
+                    {option.note}
+                  </span>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <Link
+                href="/contact"
+                className="mt-8 w-full rounded-sm bg-[#FF6A2A] py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[#ff5910] hover:shadow-lg sm:text-base"
+              >
+                Contact Us →
+              </Link>
             </div>
           ))}
         </div>
 
         {/* Bottom Notice */}
         <div className="mt-10 text-center sm:mt-12">
-          {/* <p className="text-sm text-gray-600 sm:text-base">
-            All plans include a <span className="font-semibold text-gray-900">7-day free trial</span>. 
-            No credit card required. Cancel anytime.
+          {/* <p className="mt-2 text-sm text-gray-500">
+            Have questions about our packages? <a href="/contact" className="font-semibold text-[#FF6A2A] underline hover:text-[#ff5910]">Contact us</a> for personalized assistance.
           </p> */}
-          <p className="mt-2 text-sm text-gray-500">
-            Need a custom plan? <a href="/contact" className="font-semibold text-[#FF6A2A] underline hover:text-[#ff5910]">Contact us</a> for corporate or family packages.
-          </p>
         </div>
       </div>
     </section>

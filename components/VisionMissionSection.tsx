@@ -20,7 +20,7 @@ export default function VisionMissionSection() {
           <div className="relative h-64 sm:h-80 lg:h-[500px] xl:h-[550px] w-full overflow-hidden rounded-sm shadow-lg group">
             {/* Note: Add 'images.unsplash.com' to next.config.js remotePatterns */}
             <Image
-              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop"
+              src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/photo-1534438327276-14e5300c3a48.avif"
               alt="People training together at Oxygen Gym Matara"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"

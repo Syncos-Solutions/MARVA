@@ -21,17 +21,56 @@ export default function ContactSection() {
     message: '',
   })
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: 'success' | 'error' | null
+    message: string
+  }>({ type: null, message: '' })
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-    alert('Thank you for contacting us! We will get back to you soon.')
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      contactTime: 'Anytime',
-      message: '',
-    })
+    setIsSubmitting(true)
+    setSubmitStatus({ type: null, message: '' })
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setSubmitStatus({
+          type: 'success',
+          message: 'Thank you for contacting us! We will get back to you soon.',
+        })
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          contactTime: 'Anytime',
+          message: '',
+        })
+      } else {
+        setSubmitStatus({
+          type: 'error',
+          message: data.error || 'Failed to send message. Please try again.',
+        })
+      }
+    } catch (error) {
+      console.error('Submit error:', error)
+      setSubmitStatus({
+        type: 'error',
+        message: 'An error occurred. Please try again later.',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleChange = (
@@ -166,6 +205,27 @@ export default function ContactSection() {
               Get in Touch
             </h3>
 
+            {/* Success/Error Message */}
+            {submitStatus.type && (
+              <div
+                className={`mb-6 rounded-md p-4 ${
+                  submitStatus.type === 'success'
+                    ? 'bg-green-50 border border-green-200'
+                    : 'bg-red-50 border border-red-200'
+                }`}
+              >
+                <p
+                  className={`text-sm ${
+                    submitStatus.type === 'success'
+                      ? 'text-green-800'
+                      : 'text-red-800'
+                  }`}
+                >
+                  {submitStatus.message}
+                </p>
+              </div>
+            )}
+
             {/* Contact Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
               
@@ -183,9 +243,10 @@ export default function ContactSection() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="John Doe"
+                  placeholder="your name"
                   required
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -203,9 +264,10 @@ export default function ContactSection() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="johndoe@email.com"
+                  placeholder="your email"
                   required
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -223,9 +285,10 @@ export default function ContactSection() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+94 71 212 6969"
+                  placeholder="your number "
                   required
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -242,7 +305,8 @@ export default function ContactSection() {
                   name="contactTime"
                   value={formData.contactTime}
                   onChange={handleChange}
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow appearance-none cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
                     backgroundPosition: 'right 0.5rem center',
@@ -274,16 +338,28 @@ export default function ContactSection() {
                   placeholder="Tell us how we can help you..."
                   rows={5}
                   required
-                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow resize-none"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:py-3 text-sm sm:text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-shadow resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full rounded-sm bg-black py-3 sm:py-3.5 text-sm sm:text-base font-semibold text-white uppercase tracking-wide transition-colors hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                disabled={isSubmitting}
+                className="w-full rounded-sm bg-black py-3 sm:py-3.5 text-sm sm:text-base font-semibold text-white uppercase tracking-wide transition-colors hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                Submit
+                {isSubmitting ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Sending...
+                  </>
+                ) : (
+                  'Submit'
+                )}
               </button>
             </form>
           </div>
@@ -335,13 +411,9 @@ export default function ContactSection() {
                     allowFullScreen
                   />
                 </div>
-
-                
               </div>
             ))}
           </div>
-
-          
         </div>
 
       </div>

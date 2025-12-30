@@ -29,12 +29,12 @@ export default function MembershipSection() {
                 <span className="block text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-none">
                   Memberships
                 </span>
-                <span className="block text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-none">
+                {/* <span className="block text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-none">
                   Starting at Just
                 </span>
                 <span className="block text-4xl sm:text-5xl lg:text-6xl font-black text-brand-orange leading-none">
                   $20/Month
-                </span>
+                </span> */}
               </h1>
 
               {/* Body paragraph */}
@@ -72,7 +72,7 @@ export default function MembershipSection() {
                 {/* Card 1 - Dark gym photo with text overlay */}
                 <MembershipCard
                   variant="image-overlay"
-                  image="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/h.jpeg"
                   overlayText="No.1 fitness club in Matara."
                   className="sm:row-span-2"
                 />
@@ -87,15 +87,15 @@ export default function MembershipSection() {
 
                 {/* Card 3 - Tall training image */}
                 <MembershipCard
-                  variant="image-simple"
-                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/15.jpg"
+                  variant="image-overlay"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/c.jpeg"
                   className="sm:row-span-2"
                 />
 
                 {/* Card 4 - App mockup with orange tint */}
                 <MembershipCard
                   variant="image-overlay"
-                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/113.jpg"
+                  image="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/f.jpeg"
                   overlayGradient="from-orange-500/40 to-orange-900/60"
                 />
 
