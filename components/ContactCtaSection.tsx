@@ -10,7 +10,7 @@ export default function ContactCtaSection() {
       {/* Background Image */}
       {/* Note: Add 'images.unsplash.com' to next.config.js remotePatterns */}
       <Image
-        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop"
+        src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/photo-1534438327276-14e5300c3a48.avif"
         alt="Modern gym with equipment and training area"
         fill
         className="object-cover"

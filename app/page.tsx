@@ -20,7 +20,7 @@ export default function Home() {
        <AboutOxygenGymSection />
       <MembershipSection />
       <PersonalTrainingSection />
-       <PilatesReformerSection />
+       {/* <PilatesReformerSection /> */}
        <SuccessStoriesSection />
        <FaqSection />
        <ContactCtaSection />

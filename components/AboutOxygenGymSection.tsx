@@ -12,15 +12,15 @@ interface GymImage {
 // Note: Add 'images.unsplash.com' to next.config.js remotePatterns
 const gymImages: GymImage[] = [
   {
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/12.jpg',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/a.jpeg',
     alt: 'Modern strength training area with free weights at Oxygen Gym Matara',
   },
   {
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/13.jpg',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/b.jpeg',
     alt: 'State-of-the-art cardio equipment and training facilities',
   },
   {
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/15.jpg',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/c.jpeg',
     alt: 'Group fitness training session at Oxygen Gym',
   },
 ]
@@ -47,13 +47,13 @@ export default function AboutOxygenGymSection() {
           {/* Supporting Paragraphs */}
           <div className="mx-auto max-w-2xl space-y-4 font-dm-sans">
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-              Located in the heart of Matara, Sri Lanka, Oxygen Gym Matara, the new branch of Polo Gym, brings a modern and upgraded fitness experience to Matara. Oxygen Gym is the premier fitness 
+              Located in the heart of Matara, Sri Lanka. Oxygen Gym , the new branch of Polo Gym, brings a modern and upgraded fitness experience to Matara. Oxygen Gym is the premier fitness 
               destination for individuals seeking transformation, strength, and a supportive 
               community. We combine world-class equipment with expert coaching to help you 
               achieve your health and fitness goals.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-              Polo Gym Matara is one of the most trusted fitness centers in the city, well-known for its friendly environment and commitment to helping people stay healthy and strong. Over the years, Polo Gym has built a solid reputation by offering reliable training support, quality equipment, and a community-focused space where members of all ages can work toward their fitness goals.
+              Polo Gym Matara is one of the most trusted fitness club in the matara, well-known for its friendly environment and commitment to helping people stay healthy and strong. Over the years, Polo Gym has built a solid reputation by offering reliable training support, quality equipment, and a community-focused space where members of all ages can work toward their fitness goals.
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export default function AboutOxygenGymSection() {
               <svg className="w-5 h-5 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <span>Group Classes</span>
+              <span>Modern Training Techniques</span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-orange-500" fill="currentColor" viewBox="0 0 20 20">

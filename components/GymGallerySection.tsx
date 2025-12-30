@@ -25,44 +25,44 @@ interface GalleryVideo {
 const galleryImages: GalleryImage[] = [
   {
     id: 1,
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/110.jpg',
-    alt: 'Athlete training with cable machine in modern gym',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/a.jpeg',
+    alt: '',
     span: 'large',
   },
   {
     id: 2,
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/111.jpg',
-    alt: 'Woman training on gym equipment',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/f.jpeg',
+    alt: '',
     span: 'tall',
   },
   {
     id: 3,
     src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/112.jpg',
-    alt: 'Group fitness class in action',
+    alt: '',
     span: 'single',
   },
   {
     id: 4,
     src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/113.jpg',
-    alt: 'Personal training session',
+    alt: '',
     span: 'single',
   },
   {
     id: 5,
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/14.jpg',
-    alt: 'Modern gym interior with equipment',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/d.jpeg',
+    alt: '',
     span: 'wide',
   },
   {
     id: 6,
     src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/17.jpg',
-    alt: 'Weight training zone',
+    alt: '',
     span: 'single',
   },
   {
     id: 7,
-    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/19.jpg',
-    alt: 'Functional training space',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/c.jpeg',
+    alt: '',
     span: 'tall',
   },
 ]
@@ -70,61 +70,41 @@ const galleryImages: GalleryImage[] = [
 const galleryVideos: GalleryVideo[] = [
   {
     id: 1,
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-    poster: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
-    title: 'Full Body Strength Training Workshop',
-    duration: '12:45',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/video1.mp4',
+    poster: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/photo-1534438327276-14e5300c3a48.avif',
+    title: 'Full Body Strength Training ',
+    duration: '',
     category: 'Strength Training',
     featured: true,
   },
   {
     id: 2,
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-    poster: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=400&auto=format&fit=crop',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/video2.mp4',
+    poster: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog4.avif',
     title: 'High Intensity Interval Training',
-    duration: '8:30',
+    duration: '',
     category: 'HIIT',
   },
   {
     id: 3,
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    poster: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=400&auto=format&fit=crop',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/video3.mp4',
+    poster: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog1.avif',
     title: 'Mobility & Flexibility Flow',
-    duration: '15:20',
+    duration: '',
     category: 'Mobility',
   },
   {
     id: 4,
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    poster: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=400&auto=format&fit=crop',
-    title: 'Community Group Training',
-    duration: '6:15',
-    category: 'Group Class',
+    src: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/video4.mp4',
+    poster: 'https://weyyixxjec8dwci9.public.blob.vercel-storage.com/blog7.avif',
+    title: 'Community Training',
+    duration: '',
+    category: 'Strength Training',
   },
 ]
 
 export default function GymGallerySection() {
   const [activeVideo, setActiveVideo] = useState<number | null>(null)
-
-  const getImageClasses = (span: GalleryImage['span']) => {
-    const baseClasses = 'group relative overflow-hidden rounded-lg lg:rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.01] hover:shadow-2xl cursor-pointer'
-    
-    switch (span) {
-      case 'large':
-        // Mobile: 2 cols, Tablet: 2 cols 2 rows, Desktop: 2 cols 2 rows
-        return `${baseClasses} col-span-2 row-span-1 h-[220px] sm:row-span-2 sm:h-[460px] md:h-[500px]`
-      case 'wide':
-        // Mobile: 2 cols, Tablet+: 2 cols
-        return `${baseClasses} col-span-2 h-[180px] sm:h-[220px] md:h-[240px]`
-      case 'tall':
-        // Mobile: 1 col, Tablet+: spans 2 rows
-        return `${baseClasses} col-span-1 row-span-1 h-[220px] sm:row-span-2 sm:h-[460px] md:h-[500px]`
-      case 'single':
-      default:
-        // Mobile: 1 col, Tablet+: 1 col
-        return `${baseClasses} col-span-1 h-[180px] sm:h-[220px] md:h-[240px]`
-    }
-  }
 
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
@@ -151,58 +131,124 @@ export default function GymGallerySection() {
                 </h2>
               </div>
 
-              {/* Right - Description + Stats */}
+              {/* Right - Description */}
               <div className="space-y-3 sm:space-y-4">
                 <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
                   Explore our world-class facilities designed to inspire your fitness journey.
                 </p>
-                <div className="flex gap-4 sm:gap-6 text-sm">
-                  <div>
-                    <p className="text-xl sm:text-2xl font-bold text-[#FF6A2A]"></p>
-                    <p className="text-gray-500 text-[10px] sm:text-xs uppercase tracking-wide"></p>
-                  </div>
-                  <div>
-                    <p className="text-xl sm:text-2xl font-bold text-[#FF6A2A]"></p>
-                    <p className="text-gray-500 text-[10px] sm:text-xs uppercase tracking-wide"></p>
-                  </div>
-                  <div>
-                    <p className="text-xl sm:text-2xl font-bold text-[#FF6A2A]"></p>
-                    <p className="text-gray-500 text-[10px] sm:text-xs uppercase tracking-wide"></p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Modern Masonry Grid - Mobile Optimized */}
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-auto gap-3 sm:gap-4 lg:gap-6">
-            {galleryImages.map((image) => (
-              <div
-                key={image.id}
-                className={getImageClasses(image.span)}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
-                {/* Hover Info - Hidden on mobile, visible on hover for desktop */}
-                <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="text-white">
-                    <p className="text-xs sm:text-sm font-medium line-clamp-2">{image.alt}</p>
-                  </div>
-                </div>
+          {/* Bento Grid Layout - Responsive */}
+          <div className="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 auto-rows-[140px] sm:auto-rows-[180px] lg:auto-rows-[200px]">
+            
+            {/* Image 1 - Large Feature (ID: 1) */}
+            <div className="col-span-4 row-span-2 md:col-span-4 md:row-span-2 lg:col-span-6 lg:row-span-2 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[0].src}
+                alt={galleryImages[0].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-120"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-4 sm:p-5 lg:p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-sm sm:text-base font-medium">{galleryImages[0].alt}</p>
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* View More Button for Mobile */}
-          
+            {/* Image 2 - Tall (ID: 2) */}
+            <div className="col-span-2 row-span-2 md:col-span-2 md:row-span-2 lg:col-span-3 lg:row-span-2 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[1].src}
+                alt={galleryImages[1].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-5 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-xs sm:text-sm font-medium">{galleryImages[1].alt}</p>
+              </div>
+            </div>
+
+            {/* Image 3 - Single (ID: 3) */}
+            <div className="col-span-2 row-span-1 md:col-span-2 md:row-span-1 lg:col-span-3 lg:row-span-1 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[2].src}
+                alt={galleryImages[2].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-5 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-xs sm:text-sm font-medium">{galleryImages[2].alt}</p>
+              </div>
+            </div>
+
+            {/* Image 4 - Single (ID: 4) */}
+            <div className="col-span-2 row-span-1 md:col-span-2 md:row-span-1 lg:col-span-3 lg:row-span-1 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[3].src}
+                alt={galleryImages[3].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-5 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-xs sm:text-sm font-medium">{galleryImages[3].alt}</p>
+              </div>
+            </div>
+
+            {/* Image 5 - Wide (ID: 5) */}
+            <div className="col-span-4 row-span-1 md:col-span-4 md:row-span-1 lg:col-span-6 lg:row-span-1 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[4].src}
+                alt={galleryImages[4].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-4 sm:p-5 lg:p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-sm sm:text-base font-medium">{galleryImages[4].alt}</p>
+              </div>
+            </div>
+
+            {/* Image 6 - Single (ID: 6) */}
+            <div className="col-span-2 row-span-1 md:col-span-2 md:row-span-1 lg:col-span-3 lg:row-span-1 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[5].src}
+                alt={galleryImages[5].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-5 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-xs sm:text-sm font-medium">{galleryImages[5].alt}</p>
+              </div>
+            </div>
+
+            {/* Image 7 - Tall (ID: 7) */}
+            <div className="col-span-2 row-span-1 md:col-span-2 md:row-span-1 lg:col-span-3 lg:row-span-1 group relative overflow-hidden rounded-sm lg:rounded-md shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer">
+              <Image
+                src={galleryImages[6].src}
+                alt={galleryImages[6].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 25vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 flex items-end p-3 sm:p-4 lg:p-5 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <p className="text-white text-xs sm:text-sm font-medium">{galleryImages[6].alt}</p>
+              </div>
+            </div>
+
+          </div>
         </div>
 
         {/* VIDEO GALLERY SECTION - FEATURED LAYOUT */}

@@ -1,47 +1,55 @@
 // components/SuccessStoriesSection.tsx
 'use client'
 
-import Image from 'next/image'
-
 interface Testimonial {
   name: string
   summary: string
   quote?: string
-  imageUrl: string
-  imageAlt: string
 }
 
 const testimonials: Testimonial[] = [
   {
-    name: 'Sakith Jay',
+    name: 'Sakith J',
     summary: 'Lost 18 lbs and found discipline.',
-    imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop',
-    imageAlt: 'Jason T. fitness transformation',
+    quote: 'The trainers at OXYGEN pushed me beyond what I thought was possible. I\'ve not only transformed my body but also my mindset and daily habits.',
   },
   {
-    name: 'Chanuka J',
-    summary: "I've never enjoyed workouts",
-    quote: '"Cardio are my therapy. It\'s not just about fitness anymore — it\'s fun, energizing, and I look forward to every class."',
-    imageUrl: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1420&auto=format&fit=crop',
-    imageAlt: 'Emily S. enjoying group fitness classes',
+    name: 'Chanuka P',
+    summary: "I've never enjoyed workouts before",
+    quote: 'Cardio sessions are my therapy. It\'s not just about fitness anymore — it\'s fun, energizing, and I look forward to every class.',
   },
   {
     name: 'Kasun R',
     summary: 'I finally feel strong in my own skin.',
-    imageUrl: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1287&auto=format&fit=crop',
-    imageAlt: 'Amanda R. strength training journey',
+    quote: 'OXYGEN gave me the confidence I was missing. Every workout makes me feel more powerful, capable, and ready to take on any challenge.',
   },
   {
     name: 'Malith M',
     summary: 'OXYGEN helped me break plateaus.',
-    imageUrl: 'https://images.unsplash.com/photo-1605296867424-35fc25c9212a?q=80&w=1470&auto=format&fit=crop',
-    imageAlt: 'Mark D. athletic performance improvement',
+    quote: 'I was stuck for months with no progress. The personalized programs and expert guidance here helped me achieve goals I never thought possible.',
+  },
+  {
+    name: 'Tharindu S',
+    summary: 'Gained 12 lbs of pure muscle.',
+    quote: 'The strength training program here is exceptional. I\'ve built muscle I never knew I could, and my energy levels are through the roof.',
+  },
+  {
+    name: 'Nethmi W',
+    summary: 'From zero to marathon runner.',
+    quote: 'I couldn\'t run for 5 minutes when I started. Now I\'ve completed my first marathon. The support and motivation here made all the difference.',
+  },
+  {
+    name: 'Dilshan K',
+    summary: 'Transformed my lifestyle completely.',
+    quote: 'OXYGEN taught me that fitness is a lifestyle, not a phase. I\'ve changed my eating habits, sleep schedule, and overall approach to health.',
+  },
+  {
+    name: 'Hiruni M',
+    summary: 'Found my community and strength.',
+    quote: 'The community at OXYGEN is incredible. I made friends, found accountability partners, and discovered strength I didn\'t know I had.',
   },
 ]
-
-// Duplicate testimonials for seamless infinite scroll
-const duplicatedTestimonials = [...testimonials, ...testimonials]
-
+//re_aeC1v9LL_LQd7BTjmfkJSwzP9NmLsDjcJ
 export default function SuccessStoriesSection() {
   return (
     <section className="w-full bg-white py-16 md:py-20 lg:py-24">
@@ -58,14 +66,14 @@ export default function SuccessStoriesSection() {
               </p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight">
                 <span className="block">Success Stories from the</span>
-                <span className="block mt-1">OXYGEN GYM</span>
+                <span className="font-bold">OXYGEN GYM</span>
               </h2>
             </div>
 
             {/* Right - Intro Copy */}
             <div className="lg:pt-2">
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                At OXYGEN, transformation is more than physical it's about mindset, 
+                At OXYGEN, transformation is more than physical — it's about mindset, 
                 confidence, and lifestyle. Meet a few of our members who turned 
                 commitment into results.
               </p>
@@ -79,7 +87,7 @@ export default function SuccessStoriesSection() {
           {/* Scrolling Inner Container */}
           <div className="animate-testimonials-scroll group-hover:[animation-play-state:paused]">
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-              {duplicatedTestimonials.map((testimonial, index) => (
+              {testimonials.map((testimonial, index) => (
                 <TestimonialCard
                   key={`${testimonial.name}-${index}`}
                   testimonial={testimonial}
@@ -100,37 +108,43 @@ export default function SuccessStoriesSection() {
 // Individual Testimonial Card Component
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <article className="relative h-96 rounded-3xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]">
-      {/* Background Image */}
-      {/* Note: Add 'images.unsplash.com' to next.config.js remotePatterns */}
-      <Image
-        src={testimonial.imageUrl}
-        alt={testimonial.imageAlt}
-        fill
-        className="object-cover"
-        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-      />
+    <article className="relative h-96 rounded-3xl bg-white border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden">
+      
+      {/* Decorative Top Accent */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-orange-400 to-orange-500" />
+      
+      {/* Card Content */}
+      <div className="relative h-full flex flex-col p-6 sm:p-7">
+        
+        {/* Quote Icon */}
+        <div className="flex-shrink-0 mb-4">
+          <svg 
+            className="w-8 h-8 text-orange-500/20" 
+            fill="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+          </svg>
+        </div>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        {/* Quote Text */}
+        {testimonial.quote && (
+          <blockquote className="flex-grow mb-6">
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              {testimonial.quote}
+            </p>
+          </blockquote>
+        )}
 
-      {/* Quote Bubble (if exists) */}
-      {testimonial.quote && (
-        <div className="absolute inset-x-4 bottom-24 sm:bottom-28 bg-white rounded-2xl shadow-xl p-4 sm:p-5 z-10">
-          <p className="text-gray-900 text-sm sm:text-base leading-relaxed italic">
-            {testimonial.quote}
+        {/* Author Info */}
+        <div className="flex-shrink-0">
+          <h3 className="text-gray-900 text-lg sm:text-xl font-bold mb-1">
+            {testimonial.name}
+          </h3>
+          <p className="text-gray-600 text-sm sm:text-base font-medium">
+            {testimonial.summary}
           </p>
         </div>
-      )}
-
-      {/* Name & Summary (Bottom) */}
-      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 z-10">
-        <h3 className="text-white text-lg sm:text-xl font-semibold mb-1">
-          {testimonial.name}
-        </h3>
-        <p className="text-white/80 text-sm sm:text-base">
-          {testimonial.summary}
-        </p>
       </div>
     </article>
   )

@@ -9,7 +9,7 @@ export default function Hero() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop')",
+          backgroundImage: "url('https://weyyixxjec8dwci9.public.blob.vercel-storage.com/photo-1534438327276-14e5300c3a48.avif')",
         }}
       >
         {/* Gradient Overlay */}
@@ -48,7 +48,7 @@ export default function Hero() {
               
               {/* Primary CTA Button */}
               <Link
-                href="/free-trial"
+                href="/packages"
                 className="group inline-flex items-center gap-3 px-8 py-4 bg-brand-orange text-white font-semibold text-sm sm:text-base tracking-wide uppercase rounded-sm shadow-lg transition-all duration-200 hover:bg-orange-600 hover:scale-105 hover:shadow-xl"
               >
                 START YOUR JOURNEY TODAY
@@ -64,7 +64,7 @@ export default function Hero() {
 
               {/* Secondary Link */}
               <Link
-                href="/locations"
+                href="/contact"
                 className="group inline-flex items-center gap-2 text-white font-medium text-sm sm:text-base tracking-wide uppercase border-b-2 border-white/40 pb-1 transition-all hover:border-white"
               >
                 VISIT US
@@ -88,21 +88,21 @@ export default function Hero() {
               <div className="flex -space-x-3 bg-transparent lg:w-[230px] sm:w-[170px] ">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
                   <img
-                    src="https://i.pravatar.cc/150?img=1"
+                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar1.jpg"
                     alt="Member 1"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
                   <img
-                    src="https://i.pravatar.cc/150?img=2"
+                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar2.jpg"
                     alt="Member 2"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
                   <img
-                    src="https://i.pravatar.cc/150?img=3"
+                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar3.jpg"
                     alt="Member 3"
                     className="w-full h-full object-cover"
                   />
