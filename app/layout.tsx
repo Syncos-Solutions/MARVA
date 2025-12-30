@@ -166,10 +166,10 @@ export default function RootLayout({
       addressCountry: 'LK'
     },
     geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 6.9271, // Replace with your coordinates
-      longitude: 79.8612
-    },
+  '@type': 'GeoCoordinates',
+  latitude: 5.9486, // approximate for Matara area
+  longitude: 80.5350
+},
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
