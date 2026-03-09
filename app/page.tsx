@@ -1,30 +1,19 @@
-// app/page.tsx
-import Header from '@/components/Navbar'
+import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import MembershipSection from '@/components/MembershipSection'
-import StatsStrip from '@/components/StatsStrip'
-import PersonalTrainingSection from '@/components/PersonalTrainingSection'
-import PilatesReformerSection from '@/components/PilatesReformerSection'
-import SuccessStoriesSection from '@/components/SuccessStoriesSection'
-import ContactCtaSection from '@/components/ContactCtaSection'
-import Footer from '@/components/Footer'
-import AboutOxygenGymSection from '@/components/AboutOxygenGymSection'
-import FaqSection from '@/components/FaqSection'
+import ToursSection from '@/components/ToursSection'
+import ExperienceSection from '@/components/ExperienceSection'
+import TestimonialSection from '@/components/TestimonialSection'
 
 export default function Home() {
   return (
-    <main>
-      <Header />
-      <Hero />
-       <StatsStrip />
-       <AboutOxygenGymSection />
-      <MembershipSection />
-      <PersonalTrainingSection />
-       {/* <PilatesReformerSection /> */}
-       <SuccessStoriesSection />
-       <FaqSection />
-       <ContactCtaSection />
-       <Footer/>
+    <main className="min-h-screen bg-white">
+      <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+        <Navbar />
+        <Hero />
+        <ToursSection/>
+        <ExperienceSection />
+         <TestimonialSection />
+      </div>
     </main>
   )
 }

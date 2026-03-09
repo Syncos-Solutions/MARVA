@@ -1,122 +1,147 @@
-// components/Hero.tsx
-import Link from 'next/link'
-import TestimonialCard from '../components/TestimonialCard'
+'use client'
+
+import { useState, useEffect } from 'react'
+import Image from 'next/image'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Camera,
+  MapPin,
+  Mountain,
+  Sun,
+  Shield,
+  Truck,
+  Route,
+} from 'lucide-react'
+
+const HERO_IMAGES = [
+  'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1920&q=80',
+  'https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1920&q=80',
+  'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=1920&q=80',
+  'https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?w=1920&q=80',
+  'https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?w=1920&q=80',
+]
+
+const FEATURE_ICONS = [
+  { icon: Camera, label: 'Photo' },
+  { icon: Mountain, label: 'Landscape' },
+  { icon: Sun, label: 'Weather' },
+  { icon: MapPin, label: 'Location' },
+]
+
+const PILL_FEATURES = [
+  { icon: Shield, label: 'Private Trips' },
+  { icon: Truck, label: 'Transport Included' },
+  { icon: Route, label: 'Custom Route' },
+]
 
 export default function Hero() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length)
+    }, 6000)
+
+    return () => clearInterval(interval)
+  }, [])
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('https://weyyixxjec8dwci9.public.blob.vercel-storage.com/photo-1534438327276-14e5300c3a48.avif')",
-        }}
-      >
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/75" />
-      </div>
+    <section className=" h-[60vh] min-h-[500px] sm:h-[70vh] sm:min-h-[600px] lg:h-[75vh] lg:min-h-[700px] xl:min-h-[830px] rounded-[22px] lg:rounded-[40px] overflow-hidden">
+      {/* Image Slider with AnimatePresence */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{
+            duration: 1.2,
+            ease: [0.43, 0.13, 0.23, 0.96],
+          }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={HERO_IMAGES[currentIndex]}
+            alt="Desert landscape"
+            fill
+            priority
+            quality={90}
+            className="object-cover"
+            sizes="100vw"
+          />
+        </motion.div>
+      </AnimatePresence>
 
-      {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6  lg:px-8 py-24 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column - Hero Content */}
-          <div className="space-y-6 lg:space-y-8 lg:mt-[120px]">
-            
-            {/* Neon Badge */}
-            <div className="inline-block ">
-              <span className="inline-flex items-center px-4 py-2 bg-brand-lime text-gray-900 text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-full shadow-lg">
-                YOUR FITNESS JOURNEY STARTS HERE
-              </span>
-            </div>
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-            {/* Main Heading */}
-            <h1 className="text-white font-black uppercase leading-tight tracking-tight">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl">
-                MORE THAN A GYM — IT'S A LIFESTYLE
-              </span>
-              
+      {/* Content Overlay */}
+      <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10 lg:p-16">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 sm:gap-8 lg:gap-12">
+          {/* Left Column: Heading & Feature Icons */}
+          <div className="flex-1 max-w-xl">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-dm-sans text-white leading-[1.1] tracking-tight mb-3 sm:mb-4">
+              Explore the Best
+              <br />
+              Natural Places
             </h1>
 
-            {/* Supporting Paragraph */}
-            <p className="text-gray-100 text-base sm:text-lg lg:text-xl max-w-md leading-relaxed">
-              Join a community that pushes limits and celebrates every victory big or small.
+            <p className="text-white/90 text-sm sm:text-base mb-4 sm:mb-6 font-roboto">
+              20+ Scenic Spots Included
             </p>
 
-            {/* CTA Row */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pt-2">
-              
-              {/* Primary CTA Button */}
-              <Link
-                href="/packages"
-                className="group inline-flex items-center gap-3 px-8 py-4 bg-brand-orange text-white font-semibold text-sm sm:text-base tracking-wide uppercase rounded-sm shadow-lg transition-all duration-200 hover:bg-orange-600 hover:scale-105 hover:shadow-xl"
-              >
-                START YOUR JOURNEY TODAY
-                <svg 
-                  className="w-5 h-5 transition-transform group-hover:translate-x-1" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
+            {/* Glassmorphism Icon Pill */}
+            <div className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+              {FEATURE_ICONS.map(({ icon: Icon, label }) => (
+                <button
+                  key={label}
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
+                  aria-label={label}
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-
-              {/* Secondary Link */}
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 text-white font-medium text-sm sm:text-base tracking-wide uppercase border-b-2 border-white/40 pb-1 transition-all hover:border-white"
-              >
-                VISIT US
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </Link>
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={1.5} />
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Right Column - Testimonial + Stats */}
-          <div className="relative lg:pl-[20px] lg:top-[160px] lg:left-[130px]">
-            
-            {/* Testimonial Card */}
-            <div className="relative z-10 ">
-              <TestimonialCard />
-            </div>
+          {/* Right Column: Description & Pills */}
+          <div className="flex-1 max-w-md">
+            <p className="text-white/95 text-sm sm:text-base leading-relaxed font-roboto mb-4 sm:mb-6">
+              We organize scenic tours, photo stops, and guided routes to the
+              most beautiful natural spots, with clear schedules, and simple
+              booking.
+            </p>
 
-            {/* Avatar Group + Membership Stat */}
-            <div className="mt-6 lg:left-4 flex items-center gap-4  backdrop-blur-sm rounded-md p-4 sm:p-5 w-fit">
-              
-              {/* Overlapping Avatars */}
-              <div className="flex -space-x-3 bg-transparent lg:w-[230px] sm:w-[170px] ">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
-                  <img
-                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar1.jpg"
-                    alt="Member 1"
-                    className="w-full h-full object-cover"
-                  />
+            {/* Feature Pills */}
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              {PILL_FEATURES.map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-roboto hover:bg-white/20 hover:scale-[1.02] transition-all cursor-pointer"
+                >
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
+                  <span>{label}</span>
                 </div>
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
-                  <img
-                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar2.jpg"
-                    alt="Member 2"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white overflow-hidden bg-gray-300">
-                  <img
-                    src="https://weyyixxjec8dwci9.public.blob.vercel-storage.com/avetar3.jpg"
-                    alt="Member 3"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Stat Text */}
-              <div className="text-white">
-                <p className="font-bold text-base sm:text-lg">1.5K+ Membership</p>
-                <p className="text-sm text-gray-300">enjoy our programs</p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-4 sm:bottom-6 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+        {HERO_IMAGES.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={`h-2 rounded-full transition-all ${
+              index === currentIndex
+                ? 'bg-white w-8'
+                : 'bg-white/40 hover:bg-white/60 w-2'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
       </div>
     </section>
   )

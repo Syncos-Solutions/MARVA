@@ -14,6 +14,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "weyyixxjec8dwci9.public.blob.vercel-storage.com",
       },
+       {
+        protocol: 'https',
+        hostname: 'i.pravatar.cc',
+      },
     ],
   },
 };

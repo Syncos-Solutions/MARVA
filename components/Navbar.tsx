@@ -1,156 +1,76 @@
-// components/Header.tsx
 'use client'
 
+import { Compass, Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import Link from 'next/link'
 
-interface NavLink {
-  label: string
-  href: string
-  active?: boolean
-}
-
-const navLinks: NavLink[] = [
-  { label: 'HOME', href: '/', active: true },
-  { label: 'ABOUT', href: '/about' },
-  { label: 'GALLERY', href: '/gallery' },
-  { label: 'PACKAGES', href: '/packages' },
-  { label: 'BLOG', href: '/blogs' },
-  { label: 'CONTACT', href: '/contact' },
-]
-
-export default function Header() {
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen)
-  }
-
   return (
-    <>
-      <header className="fixed top-0 inset-x-0 z-30 w-full bg-gradient-to-b from-black/60 to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-5">
-          <div className="flex items-center justify-between gap-4">
-            
-            {/* Logo & Brand */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group z-40">
-              {/* Logo Mark - Orange Angular "K" */}
-              <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-orange rounded-md flex items-center justify-center transition-transform group-hover:scale-105 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-400 to-orange-600" />
-                <span className="relative text-white font-bold text-xl sm:text-2xl italic">
-                  O₂
-                </span>
-              </div>
-              {/* Brand Text */}
-              <span className="text-white font-semibold text-lg sm:text-xl lg:text-2xl tracking-wide">
-                OXYGEN GYM
-              </span>
-            </Link>
+    <nav className="sticky top-0 z-50 flex items-center justify-between h-16 sm:h-20 mb-4 sm:mb-6 px-4 sm:px-6 lg:px-8 -mx-4 sm:-mx-6 lg:-mx-8 backdrop-blur-xl bg-transparent border border-gray-200/50">
+      {/* Left: Brand */}
+      <div className="flex items-center gap-2">
+        <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" strokeWidth={2} />
+        <span className="text-lg sm:text-xl font-extrabold text-gray-900">Marwa</span>
+      </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-3 xl:gap-4">
-              {/* Main Nav Pill */}
-              <nav className="bg-white rounded-md shadow-nav px-4 py-4">
-                <ul className="flex items-center gap-1">
-                  {navLinks.map((link) => (
-                    <li key={link.label}>
-                      {link.active ? (
-                        <Link
-                          href={link.href}
-                          className="px-5 py-2.5 bg-black text-white rounded-md text-sm font-medium tracking-wide uppercase transition-all hover:bg-gray-900"
-                        >
-                          {link.label}
-                        </Link>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="px-5 py-2.5 text-gray-900 rounded-md gap-2 text-sm font-medium tracking-wide uppercase transition-all hover:bg-gray-10 hover:text-gray-700"
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+      {/* Center: Location - Hidden on mobile */}
+      <div className="hidden md:flex items-center gap-2 text-sm absolute left-1/2 transform -translate-x-1/2">
+        <span className="text-gray-500">Based in:</span>
+        <span className="text-gray-900 font-dm-sans underline decoration-gray-400 underline-offset-4">
+          SRI LANKA
+        </span>
+      </div>
 
-              {/* CTA Button - White pill frame with black button inside */}
-              {/* <div className="bg-white rounded-full shadow-nav p-1.5">
-                <Link
-                  href="/free-trial"
-                  className="block px-6 py-2.5 bg-black text-white rounded-full text-sm font-semibold tracking-wide uppercase transition-all hover:bg-gray-900 hover:scale-[1.02] hover:shadow-nav-hover"
-                >
-                  CLAIM FREE TRIAL
-                </Link>
-              </div> */}
-            </div>
+      {/* Right: Nav Links - Desktop */}
+      <div className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-8">
+        {['Tours', 'About', 'Blog', 'Gallery'].map((link) => (
+          <a
+            key={link}
+            href={`#${link.toLowerCase()}`}
+            className="text-sm font-roboto text-gray-700 hover:text-gray-900 transition-colors hover:underline underline-offset-4 decoration-gray-400"
+          >
+            {link}
+          </a>
+        ))}
+      </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMobileMenu}
-              className="lg:hidden flex flex-col gap-1.5 w-10 h-10 justify-center items-center bg-white/10 backdrop-blur-sm rounded-md transition-all hover:bg-white/20 z-40"
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              <span 
-                className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-                }`}
-              />
-              <span 
-                className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? 'opacity-0' : ''
-                }`}
-              />
-              <span 
-                className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-                  mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      </header>
+      {/* Mobile Menu Button */}
+      <button
+        className="md:hidden p-2 text-gray-700 hover:text-gray-900"
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label="Toggle menu"
+      >
+        {mobileMenuOpen ? (
+          <X className="w-6 h-6" strokeWidth={2} />
+        ) : (
+          <Menu className="w-6 h-6" strokeWidth={2} />
+        )}
+      </button>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden fixed inset-0 top-0 bg-neutral-900 transition-all duration-300 z-20 ${
-          mobileMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <nav className="px-6 pt-24 pb-8">
-          <ul className="space-y-2">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block w-full px-6 py-4 rounded-sm text-base font-semibold tracking-wide uppercase transition-all ${
-                    link.active
-                      ? 'bg-white text-black'
-                      : 'text-white hover:bg-white/10'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
+      {mobileMenuOpen && (
+        <div className="absolute top-full left-4 right-4 mt-2 md:hidden backdrop-blur-lg bg-white/90 border border-gray-200/50 rounded-2xl shadow-lg overflow-hidden z-50">
+          <div className="flex flex-col p-4 space-y-3">
+            {['Tours', 'About', 'Blog', 'Gallery'].map((link) => (
+              <a
+                key={link}
+                href={`#${link.toLowerCase()}`}
+                className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors py-2 px-3 hover:bg-gray-100/50 rounded-lg"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link}
+              </a>
             ))}
-          </ul>
-
-          {/* Mobile CTA Button */}
-          {/* <div className="mt-8">
-            <Link
-              href="/free-trial"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block w-full px-6 py-5 bg-brand-orange text-white text-center rounded-xl text-base font-bold tracking-wide uppercase transition-all hover:bg-orange-600 active:scale-[0.98]"
-            >
-              CLAIM FREE TRIAL
-            </Link>
-          </div> */}
-        </nav>
-      </div>
-    </>
+            <div className="pt-3 border-t border-gray-200/50 flex items-center justify-center gap-2 text-sm">
+              <span className="text-gray-500">Based in:</span>
+              <span className="text-gray-900 font-dm-sans underline decoration-gray-400 underline-offset-4">
+                SRI LANKA
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
   )
 }
